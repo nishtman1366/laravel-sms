@@ -25,6 +25,12 @@ return [
         'Ghasedak' => [
             'apiKey' => '*******',
             'lineNumber' => '*******',
+        ],
+
+        'FarazSms' => [
+            'apiKey' => '****',
+            'lineNumber' => '****',
+            'numberFormat' => 'english',
         ]
     ]
 ];

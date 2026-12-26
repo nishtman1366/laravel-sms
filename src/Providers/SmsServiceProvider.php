@@ -14,6 +14,11 @@ class SmsServiceProvider extends ServiceProvider
      */
     public function register()
     {
+        $this->mergeConfigFrom(
+            __DIR__ . '/../Config/sms.php',
+            'sms'
+        );
+
         $this->publishes([
             __DIR__ . '/../Config' => base_path('config'),
         ]);

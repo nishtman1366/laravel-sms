@@ -8,6 +8,7 @@ This library helps developers to easily call the web services of sms providers i
 - [SmsIr](http://sms.ir "sms.ir")
 - [Ghasedak](http://ghasedak.io "ghasedak.io")
 - [Kavenegar](http://kavenegar.com "kavenegar.com")
+- [Faraz SMS](https://farazsms.com "Faraz SMS")
 
 ## Installation
 
@@ -20,6 +21,34 @@ Run the Composer update command
     $ composer require nishtman/sms
 
 - First, enter the settings for your short message provider in the `config/sms.php` file and enter the module name you want in the `default` section.
+
+### Faraz SMS
+
+Official website: [https://farazsms.com](https://farazsms.com)
+
+API documentation: [https://docs.farazsms.com](https://docs.farazsms.com)
+
+API base URL: `https://api.farazsms.com`
+
+Set the provider name to `FarazSms` and fill in the credentials in `config/sms.php`:
+
+```php
+'FarazSms' => [
+    'apiKey' => '****',
+    'lineNumber' => '****',
+    'numberFormat' => 'english',
+],
+```
+
+Simple messages use the shared `send` method. Pattern / OTP messages can be sent with the module directly:
+
+```php
+$sms = new \Nishtman\Sms\Sms();
+$result = $sms->provider('FarazSms')->send('09123456789', 'text message');
+
+$module = new \Nishtman\Sms\Modules\FarazSms();
+$result = $module->sendPattern('09123456789', 'pattern_code', ['var1' => 'value']);
+```
 
 <a name="basic-usage"></a>
 ## Usage
